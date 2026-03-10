@@ -1,0 +1,11 @@
+{
+  "name": "x-ai-news-bot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "bot:post": "node bot/index.mjs",
+    "bot:post:dry": "DRY_RUN=true node bot/index.mjs",
+    "test": "node --test bot/test/*.test.mjs"
+  }
+}

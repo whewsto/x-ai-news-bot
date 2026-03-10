@@ -1,0 +1,30 @@
+name: X AI News Bot
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  post-ai-news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run bot:post
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          AI_NEWS_FEEDS: ${{ secrets.AI_NEWS_FEEDS }}
+          AI_NEWS_EXCLUDE_KEYWORDS: ${{ secrets.AI_NEWS_EXCLUDE_KEYWORDS }}
+          AI_NEWS_HASHTAGS: ${{ secrets.AI_NEWS_HASHTAGS }}
+          AI_NEWS_PREFIX: ${{ secrets.AI_NEWS_PREFIX }}
